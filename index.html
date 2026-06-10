@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>THZ SC • 2.2</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#000000;
+  --card:#1a1a1a;
+  --red:#ff2d2d;
+  --red-dim:rgba(255,45,45,.10);
+  --red-border:rgba(255,45,45,.22);
+  --white:#ffffff;
+  --gray:#666;
+  --gray2:#444;
+  --border:rgba(255,255,255,.06);
+}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'SF Pro Display',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+
+/* subtle grid overlay */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(255,45,45,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,45,45,.025) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(0,0,0,.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,45,45,.15);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:11px 16px;
+}
+.nav-brand{display:flex;align-items:center;gap:9px}
+.nav-logo{
+  width:26px;height:26px;
+  background:var(--red);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;color:#fff;
+  box-shadow:0 0 10px rgba(255,45,45,.45);
+}
+.nav-title{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--white)}
+.nav-title span{color:var(--red)}
+.nav-pill{
+  font-size:9px;color:#00e676;
+  background:rgba(0,230,118,.08);
+  border:1px solid rgba(0,230,118,.18);
+  border-radius:20px;padding:3px 9px;
+  display:flex;align-items:center;gap:5px;
+  font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.nav-pill-dot{width:5px;height:5px;border-radius:50%;background:#00e676;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  padding:32px 16px 24px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,45,45,.08);
+}
+.hero-name{
+  font-size:28px;font-weight:900;
+  letter-spacing:.04em;
+  color:var(--white);
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.hero-name span{color:var(--red);text-shadow:0 0 18px rgba(255,45,45,.5)}
+.hero-sub{
+  font-size:11px;
+  color:var(--gray);
+  letter-spacing:.14em;
+  font-family:'Courier New',monospace;
+  font-weight:600;
+  border:1px solid rgba(255,45,45,.18);
+  display:inline-block;
+  padding:4px 14px;
+  border-radius:4px;
+  background:rgba(255,45,45,.04);
+  margin-bottom:0;
+}
+
+/* ── CATEGORY HEADER ── */
+.cat-header{
+  display:flex;align-items:center;gap:8px;
+  padding:20px 16px 10px;
+  position:relative;z-index:1;
+}
+.cat-line{flex:1;height:1px;background:rgba(255,45,45,.12)}
+.cat-label{
+  font-size:9px;font-weight:800;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--red);
+  display:flex;align-items:center;gap:6px;
+  white-space:nowrap;
+}
+
+/* ── TOOL CARDS ── */
+.tools{
+  display:flex;flex-direction:column;gap:6px;
+  padding:0 16px;
+  position:relative;z-index:1;
+}
+.tool{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px 14px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;text-decoration:none;color:inherit;
+  transition:border-color .18s,background .15s,box-shadow .18s;
+  -webkit-touch-callout:none;
+}
+.tool:hover,.tool:active{
+  background:#1f1f1f;
+  border-color:var(--red-border);
+  box-shadow:0 0 12px rgba(255,45,45,.08);
+}
+.tool-icon{
+  width:36px;height:36px;min-width:36px;
+  border-radius:8px;
+  background:var(--red-dim);
+  border:1px solid rgba(255,45,45,.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:var(--red);
+}
+.tool-body{flex:1;min-width:0}
+.tool-name{
+  font-size:13px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-bottom:1px;
+}
+.tool-url{font-size:10px;color:#888;letter-spacing:.01em;font-style:italic;line-height:1.4;white-space:normal}
+.tool-arrow{font-size:9px;color:rgba(100,100,100,.5);margin-left:auto}
+
+/* badges */
+.tbadge{
+  font-size:9px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;padding:2px 7px;
+  border-radius:20px;white-space:nowrap;margin-right:6px;
+}
+.b-red{background:rgba(255,45,45,.1);border:1px solid rgba(255,45,45,.2);color:#ff6b6b}
+.b-blue{background:rgba(64,196,255,.08);border:1px solid rgba(64,196,255,.18);color:#40c4ff}
+.b-green{background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.18);color:#00e676}
+.b-yellow{background:rgba(255,193,7,.08);border:1px solid rgba(255,193,7,.18);color:#ffc107}
+.b-purple{background:rgba(188,134,255,.08);border:1px solid rgba(188,134,255,.18);color:#bc86ff}
+
+/* ── MASTER BUTTON ── */
+.master-wrap{
+  padding:20px 16px 8px;
+  position:relative;z-index:1;
+}
+.btn-master{
+  width:100%;
+  background:var(--red);
+  color:#fff;border:none;
+  border-radius:10px;padding:15px;
+  font-size:12px;font-weight:900;
+  letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 4px 20px rgba(255,45,45,.3);
+  transition:opacity .15s,box-shadow .15s;
+}
+.btn-master:hover{box-shadow:0 4px 28px rgba(255,45,45,.5)}
+.btn-master:active{opacity:.85}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid rgba(255,45,45,.1);
+  padding:18px 16px;
+  text-align:center;
+  position:relative;z-index:1;
+  margin-top:28px;
+}
+.footer-brand{
+  font-size:13px;font-weight:900;
+  letter-spacing:.1em;color:var(--white);
+  margin-bottom:3px;
+}
+.footer-brand span{color:var(--red)}
+.footer-sub{
+  font-size:10px;color:var(--gray2);
+  font-family:'Courier New',monospace;
+  letter-spacing:.1em;
+}
+
+/* ── DIVIDER ── */
+.div{height:1px;background:rgba(255,255,255,.04);margin:16px 16px 0}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:rgba(255,45,45,.3);border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo"><i class="fas fa-crosshairs"></i></div>
+    <div class="nav-title">THZ SC <span>•</span> 2.2</div>
+  </div>
+  <div class="nav-pill">
+    <span class="nav-pill-dot"></span>
+    ONLINE
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-name">THZ SC <span>•</span> 2.2</div>
+  <div class="hero-sub">[ thesc-io's • Creator © ]</div>
+</div>
+
+<!-- ════════════ OSINT ════════════ -->
+<div class="cat-header">
+  <div class="cat-line"></div>
+  <div class="cat-label"><i class="fas fa-eye"></i> OSINT</div>
+  <div class="cat-line"></div>
+</div>
+<div class="tools">
+
+  <a href="https://www.capivaraosint.cc/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-paw"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Investigação OSINT Avançada</div>
+      <div class="tool-url">Coleta e correlação de informações públicas</div>
+    </div>
+    <span class="tbadge b-purple">OSINT</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://caipora.pro/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-ghost"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Monitoramento de Superfície de Ataque</div>
+      <div class="tool-url">Visualização de serviços expostos e vetores de risco</div>
+    </div>
+    <span class="tbadge b-purple">OSINT</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://intelx.io/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-magnifying-glass-chart"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Inteligência de Fontes Abertas</div>
+      <div class="tool-url">Busca profunda em bases de dados e leaks indexados</div>
+    </div>
+    <span class="tbadge b-blue">Intel</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://hunter.io/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-at"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Inteligência de E-mails</div>
+      <div class="tool-url">Coleta de contatos corporativos e domínios associados</div>
+    </div>
+    <span class="tbadge b-blue">Email</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://www.abuseipdb.com/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-ban"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Geolocalização e ASN</div>
+      <div class="tool-url">Análise geográfica e organizacional de endereços IP</div>
+    </div>
+    <span class="tbadge b-red">IP Rep</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://otx.alienvault.com/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-satellite-dish"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Detecção de Ameaças</div>
+      <div class="tool-url">Identificação de comportamentos maliciosos e IoCs</div>
+    </div>
+    <span class="tbadge b-red">Threat</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://viewdns.info/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-network-wired"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Histórico de DNS e Domínios</div>
+      <div class="tool-url">Consulta de registros históricos e relações de domínio</div>
+    </div>
+    <span class="tbadge b-blue">DNS</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://web.archive.org/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-clock-rotate-left"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Arquivos e Conteúdo Histórico</div>
+      <div class="tool-url">Acesso a versões antigas de sites e informações preservadas</div>
+    </div>
+    <span class="tbadge b-blue">Archive</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://who.is/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-id-card"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Identificação de Proprietários</div>
+      <div class="tool-url">Consulta de registros públicos de domínios e IPs</div>
+    </div>
+    <span class="tbadge b-blue">WHOIS</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+</div>
+
+<!-- ════════════ THREAT ANALYSIS ════════════ -->
+<div class="cat-header">
+  <div class="cat-line"></div>
+  <div class="cat-label"><i class="fas fa-radiation"></i> Threat Analysis</div>
+  <div class="cat-line"></div>
+</div>
+<div class="tools">
+
+  <a href="https://www.virustotal.com/gui/home/url" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-virus-slash"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Validação de Reputação</div>
+      <div class="tool-url">Verificação de indicadores via múltiplas fontes de inteligência</div>
+    </div>
+    <span class="tbadge b-red">Threat</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://sitecheck.sucuri.net/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-bug"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Varredura de Malware</div>
+      <div class="tool-url">Detecção de código malicioso e blacklists em domínios</div>
+    </div>
+    <span class="tbadge b-red">Malware</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://www.urlvoid.com/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-biohazard"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Investigação de Fraudes</div>
+      <div class="tool-url">Validação de reputação e identificação de atividades suspeitas</div>
+    </div>
+    <span class="tbadge b-yellow">Risk</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://phishtank.org/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-fish"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Análise de Phishing</div>
+      <div class="tool-url">Verificação de URLs e domínios em base colaborativa de ameaças</div>
+    </div>
+    <span class="tbadge b-red">Phishing</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://transparencyreport.google.com/safe-browsing/search?hl=pt_BR" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-shield-virus"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Verificação de Navegação Segura</div>
+      <div class="tool-url">Consulta em base global de URLs maliciosas e perigosas</div>
+    </div>
+    <span class="tbadge b-green">Safe</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+</div>
+
+<!-- ════════════ DNS / INFRA ════════════ -->
+<div class="cat-header">
+  <div class="cat-line"></div>
+  <div class="cat-label"><i class="fas fa-diagram-project"></i> DNS / Infra</div>
+  <div class="cat-line"></div>
+</div>
+<div class="tools">
+
+  <a href="https://mxtoolbox.com/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-envelope-circle-check"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Diagnóstico de E-mail e DNS</div>
+      <div class="tool-url">Verificação de registros MX, SPF, DKIM e blacklists</div>
+    </div>
+    <span class="tbadge b-blue">DNS</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://dnschecker.org/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-globe"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Propagação de DNS em Tempo Real</div>
+      <div class="tool-url">Monitoramento global de resolução de registros DNS</div>
+    </div>
+    <span class="tbadge b-green">Live</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://securitytrails.com/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-map-location-dot"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Análise de Infraestrutura Digital</div>
+      <div class="tool-url">Descoberta de tecnologias, servidores e relações entre ativos</div>
+    </div>
+    <span class="tbadge b-blue">Passive DNS</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://www.shodan.io/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-radar"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Mapeamento Global de Ativos</div>
+      <div class="tool-url">Identificação de dispositivos, serviços e infraestrutura exposta</div>
+    </div>
+    <span class="tbadge b-blue">Exposure</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://registro.br/tecnologia/ferramentas/whois/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-id-badge"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Registro de Domínios Nacional</div>
+      <div class="tool-url">Consulta WHOIS oficial para domínios .br e registros nacionais</div>
+    </div>
+    <span class="tbadge b-blue">WHOIS</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+</div>
+
+<!-- ════════════ SSL / WEB ════════════ -->
+<div class="cat-header">
+  <div class="cat-line"></div>
+  <div class="cat-label"><i class="fas fa-lock"></i> SSL / Web</div>
+  <div class="cat-line"></div>
+</div>
+<div class="tools">
+
+  <a href="https://www.ssllabs.com/ssltest/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-lock"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Auditoria de Configuração SSL/TLS</div>
+      <div class="tool-url">Avaliação de força criptográfica e vulnerabilidades de certificado</div>
+    </div>
+    <span class="tbadge b-yellow">SSL/TLS</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://crt.sh/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-certificate"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Análise de Certificados</div>
+      <div class="tool-url">Investigação de certificados SSL/TLS e ativos relacionados</div>
+    </div>
+    <span class="tbadge b-blue">CT Logs</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://securityheaders.com/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-code"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Análise de Cabeçalhos HTTP</div>
+      <div class="tool-url">Verificação de políticas de segurança e configurações de resposta</div>
+    </div>
+    <span class="tbadge b-yellow">Headers</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+  <a href="https://www.siteconfiavel.com.br/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-circle-check"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Verificação de Confiabilidade</div>
+      <div class="tool-url">Análise de reputação e legitimidade de sites nacionais</div>
+    </div>
+    <span class="tbadge b-green">Trust</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+</div>
+
+<!-- ════════════ BREACH / IDENTITY ════════════ -->
+<div class="cat-header">
+  <div class="cat-line"></div>
+  <div class="cat-label"><i class="fas fa-user-shield"></i> Breach / Identity</div>
+  <div class="cat-line"></div>
+</div>
+<div class="tools">
+
+  <a href="https://haveibeenpwned.com/" target="_blank" class="tool">
+    <div class="tool-icon"><i class="fas fa-user-slash"></i></div>
+    <div class="tool-body">
+      <div class="tool-name">Verificação de Vazamentos</div>
+      <div class="tool-url">Cruzamento de credenciais em bases de dados comprometidas</div>
+    </div>
+    <span class="tbadge b-red">Breach</span>
+    <i class="fas fa-arrow-right tool-arrow"></i>
+  </a>
+
+</div>
+
+<div class="div"></div>
+
+<!-- MASTER BUTTON -->
+<div class="master-wrap">
+  <button class="btn-master" onclick="launchAll()">
+    <i class="fas fa-bolt"></i>
+    ABRIR TODAS AS FERRAMENTAS
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">THZ SC <span>•</span> 2.2</div>
+  <div class="footer-sub">[ thesc-io's • Creator © ]</div>
+</footer>
+
+<script>
+const links = [
+  // OSINT
+  'https://www.capivaraosint.cc/',
+  'https://caipora.pro/',
+  'https://intelx.io/',
+  'https://hunter.io/',
+  'https://www.abuseipdb.com/',
+  'https://otx.alienvault.com/',
+  'https://viewdns.info/',
+  'https://web.archive.org/',
+  'https://who.is/',
+  // Threat
+  'https://www.virustotal.com/gui/home/url',
+  'https://sitecheck.sucuri.net/',
+  'https://www.urlvoid.com/',
+  'https://phishtank.org/',
+  'https://transparencyreport.google.com/safe-browsing/search?hl=pt_BR',
+  // DNS / Infra
+  'https://mxtoolbox.com/',
+  'https://dnschecker.org/',
+  'https://securitytrails.com/',
+  'https://www.shodan.io/',
+  'https://registro.br/tecnologia/ferramentas/whois/',
+  // SSL / Web
+  'https://www.ssllabs.com/ssltest/',
+  'https://crt.sh/',
+  'https://securityheaders.com/',
+  'https://www.siteconfiavel.com.br/',
+  // Breach
+  'https://haveibeenpwned.com/'
+];
+
+function launchAll(){
+  links.forEach((u,i) => setTimeout(() => window.open(u,'_blank'), i * 90));
+}
+</script>
+</body>
+</html>
